@@ -52,7 +52,7 @@
   },
   "description": "Track job applications from wishlist to offer. Next.js 16, TypeScript, PostgreSQL, Drizzle.",
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
