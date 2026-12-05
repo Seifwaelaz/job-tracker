@@ -6,7 +6,7 @@ Track job applications from wishlist to offer. A full-stack TypeScript app built
 **Next.js 16 (App Router, Cache Components)**, **PostgreSQL** and **Drizzle ORM**, deployed
 on **Vercel** through a GitHub Actions pipeline.
 
-**Live demo:** https://YOUR-APP.vercel.app
+**Live demo:** https://job-tracker-eta-ivory.vercel.app
 
 ![Dashboard](docs/dashboard.png)
 
