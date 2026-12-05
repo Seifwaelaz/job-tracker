@@ -47,7 +47,7 @@
     "simple-git-hooks": "^2.14.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5",
+    "typescript": "^7",
     "vitest": "^5.1.2"
   },
   "description": "Track job applications from wishlist to offer. Next.js 16, TypeScript, PostgreSQL, Drizzle.",
