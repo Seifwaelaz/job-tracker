@@ -1,6 +1,6 @@
 # Job Tracker
 
-[![CI](https://github.com/OWNER/job-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/job-tracker/actions/workflows/ci.yml)
+[![CI](https://github.com/Seifwaelaz/job-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Seifwaelaz/job-tracker/actions/workflows/ci.yml)
 
 Track job applications from wishlist to offer. A full-stack TypeScript app built with
 **Next.js 16 (App Router, Cache Components)**, **PostgreSQL** and **Drizzle ORM**, deployed
