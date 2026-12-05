@@ -1,0 +1,21 @@
+# Optional: run against a real Postgres locally instead of PGlite.
+#   docker compose up -d
+#   DATABASE_URL=postgres://postgres:postgres@localhost:5432/job_tracker npm run db:migrate
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: job_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
