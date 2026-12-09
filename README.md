@@ -27,7 +27,7 @@ on **Vercel** through a GitHub Actions pipeline.
 | Language   | TypeScript (strict)                                            |
 | Database   | PostgreSQL (Neon in production, PGlite for local dev/tests)    |
 | ORM        | Drizzle ORM + drizzle-kit SQL migrations                       |
-| Validation | Zod (shared by forms and server)                               |
+| Validation | Zod on the server; forms display its errors                    |
 | Styling    | Tailwind CSS v4                                                |
 | Testing    | Vitest (unit + integration), Playwright (end-to-end)           |
 | CI/CD      | GitHub Actions → Vercel (preview per PR, production on `main`) |
