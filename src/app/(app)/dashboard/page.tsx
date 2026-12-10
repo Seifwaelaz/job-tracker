@@ -118,7 +118,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                     <StatusBadge status={a.status} />
                   </td>
                   <td className="hidden px-6 py-3 text-slate-500 sm:table-cell">
-                    {a.appliedOn ? formatDate(a.appliedOn) : "—"}
+                    {a.status !== "wishlist" && a.appliedOn ? formatDate(a.appliedOn) : "—"}
                   </td>
                 </tr>
               ))}

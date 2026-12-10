@@ -9,6 +9,7 @@ import {
   type ApplicationStatus,
 } from "@/server/db/schema";
 import type { ApplicationInput, ListFilters } from "@/lib/validation";
+import { resolveAppliedOn, toIsoDate } from "@/lib/applied-date";
 
 /**
  * Every query is scoped by `userId`. Callers pass the id of the authenticated user,
@@ -57,11 +58,17 @@ export async function createApplication(
   userId: string,
   input: ApplicationInput,
 ): Promise<Application> {
+  const appliedOn = resolveAppliedOn({
+    from: null,
+    to: input.status,
+    date: input.appliedOn,
+    today: toIsoDate(new Date()),
+  });
   // The row and its first timeline event are written atomically.
   return db.transaction(async (tx) => {
     const [created] = await tx
       .insert(applications)
-      .values({ ...input, userId })
+      .values({ ...input, appliedOn, userId })
       .returning();
     await tx
       .insert(applicationEvents)
@@ -80,15 +87,24 @@ export async function updateApplication(
   return db.transaction(async (tx) => {
     // Lock the row so concurrent status changes can't record a stale `fromStatus`.
     const [current] = await tx
-      .select({ status: applications.status })
+      .select({ status: applications.status, appliedOn: applications.appliedOn })
       .from(applications)
       .where(and(eq(applications.id, id), eq(applications.userId, userId)))
       .for("update");
     if (!current) return null;
 
+    // A status-only change (the "Update status" button) sends no date, so the
+    // stored one is the starting point.
+    const appliedOn = resolveAppliedOn({
+      from: current.status,
+      to: input.status ?? current.status,
+      date: input.appliedOn !== undefined ? input.appliedOn : current.appliedOn,
+      today: toIsoDate(new Date()),
+    });
+
     const [updated] = await tx
       .update(applications)
-      .set({ ...input, updatedAt: new Date() })
+      .set({ ...input, appliedOn, updatedAt: new Date() })
       .where(and(eq(applications.id, id), eq(applications.userId, userId)))
       .returning();
 

@@ -15,7 +15,9 @@ on **Vercel** through a GitHub Actions pipeline.
 - Email/password accounts with server-side sessions
 - Create, edit and delete applications (company, role, salary range, link, notes)
 - Status pipeline (wishlist → applied → interviewing → offer / rejected / withdrawn) with a
-  **timeline** of every status change
+  **timeline** of every status change. The "applied on" date follows the status: wishlist
+  jobs have none, and a job gets today's date when it's added as applied or leaves the
+  wishlist.
 - Dashboard with counts per status, a response-rate metric, status filters and search
 - Accessible forms with server-side validation that keep user input on error
 

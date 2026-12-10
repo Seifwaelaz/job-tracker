@@ -59,6 +59,10 @@ export const applicationInputSchema = z
   .refine((v) => v.salaryMin == null || v.salaryMax == null || v.salaryMin <= v.salaryMax, {
     message: "Minimum salary cannot exceed maximum",
     path: ["salaryMax"],
+  })
+  .refine((v) => v.status !== "wishlist" || v.appliedOn == null, {
+    message: "A wishlist job hasn't been applied to yet, so leave this date empty",
+    path: ["appliedOn"],
   });
 
 export type ApplicationInput = z.infer<typeof applicationInputSchema>;

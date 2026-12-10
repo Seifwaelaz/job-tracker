@@ -51,6 +51,25 @@ describe("applicationInputSchema", () => {
     if (!result.success) expect(fieldErrors(result.error)).toHaveProperty("salaryMax");
   });
 
+  it("rejects an applied date on a wishlist job", () => {
+    const wishlist = applicationInputSchema.safeParse({
+      company: "A",
+      role: "B",
+      status: "wishlist",
+      appliedOn: "2026-12-01",
+    });
+    expect(wishlist.success).toBe(false);
+    if (!wishlist.success) expect(Object.keys(fieldErrors(wishlist.error))).toEqual(["appliedOn"]);
+
+    const applied = applicationInputSchema.safeParse({
+      company: "A",
+      role: "B",
+      status: "applied",
+      appliedOn: "2026-12-01",
+    });
+    expect(applied.success).toBe(true);
+  });
+
   it("rejects invalid URLs, dates and statuses", () => {
     const result = applicationInputSchema.safeParse({
       company: "A",

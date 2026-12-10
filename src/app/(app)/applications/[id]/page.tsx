@@ -84,7 +84,13 @@ export default async function ApplicationPage({ params }: PageProps<"/applicatio
             <Detail label="Current status">
               <StatusBadge status={app.status} />
             </Detail>
-            <Detail label="Applied on">{app.appliedOn ? formatDate(app.appliedOn) : "—"}</Detail>
+            <Detail label="Applied on">
+              {app.status === "wishlist"
+                ? "Not applied yet"
+                : app.appliedOn
+                  ? formatDate(app.appliedOn)
+                  : "—"}
+            </Detail>
             <Detail label="Location">{app.location ?? "—"}</Detail>
             <Detail label="Salary">{salary ?? "—"}</Detail>
             <Detail label="Job posting" className="sm:col-span-2">

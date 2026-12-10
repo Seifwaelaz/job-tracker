@@ -10,6 +10,7 @@ import {
   updateStatus,
 } from "@/server/repositories/applications";
 import type { PublicUser } from "@/server/repositories/users";
+import { toIsoDate } from "@/lib/applied-date";
 import { input, makeUser, testDatabase } from "./helpers";
 
 let db: Database;
@@ -83,6 +84,34 @@ describe("applications repository", () => {
       "First",
       "Second",
     ]);
+  });
+
+  it("keeps the applied date consistent with the status", async () => {
+    const today = toIsoDate(new Date());
+
+    const wish = await createApplication(db, alice.id, input());
+    expect(wish.appliedOn).toBeNull();
+    expect((await createApplication(db, alice.id, input({ status: "applied" }))).appliedOn).toBe(
+      today,
+    );
+    const dated = await createApplication(
+      db,
+      alice.id,
+      input({ status: "applied", appliedOn: "2026-11-20" }),
+    );
+    expect(dated.appliedOn).toBe("2026-11-20");
+
+    // Leaving the wishlist dates it today; going back clears the date.
+    expect((await updateStatus(db, alice.id, wish.id, "applied"))?.appliedOn).toBe(today);
+    expect((await updateStatus(db, alice.id, wish.id, "wishlist"))?.appliedOn).toBeNull();
+
+    // Any other change keeps the date that's there.
+    expect((await updateStatus(db, alice.id, dated.id, "interviewing"))?.appliedOn).toBe(
+      "2026-11-20",
+    );
+    expect((await updateApplication(db, alice.id, dated.id, { notes: "Call" }))?.appliedOn).toBe(
+      "2026-11-20",
+    );
   });
 
   it("treats malformed ids as not found instead of throwing", async () => {

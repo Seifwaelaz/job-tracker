@@ -1,4 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { toIsoDate } from "../../src/lib/applied-date";
+import { formatDate } from "../../src/lib/format";
 
 /**
  * Next.js 16 keeps recently visited pages mounted but hidden (React <Activity>) so
@@ -121,6 +123,31 @@ test("tracks an application through its lifecycle", async ({ page }) => {
   await page.getByRole("button", { name: "Delete" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(testId(page, "stat-total")).toHaveText("1");
+});
+
+test("keeps the applied date in step with the status", async ({ page }) => {
+  // The app server runs on this machine, so "today" is the same for both.
+  const today = toIsoDate(new Date());
+  await signUp(page);
+  await page.goto("/applications/new");
+
+  // New jobs start as Applied, dated today.
+  await expect(field(page, "Status")).toHaveValue("applied");
+  await expect(field(page, "Applied on")).toHaveValue(today);
+
+  // A wishlist job has no applied date, so the field goes away.
+  await field(page, "Status").selectOption("wishlist");
+  await expect(field(page, "Applied on")).toHaveCount(0);
+  await field(page, "Company").fill("Umbrella");
+  await field(page, "Role").fill("QA Engineer");
+  await page.getByRole("button", { name: "Add application" }).click();
+  await expect(page.getByRole("heading", { name: "QA Engineer" })).toBeVisible();
+  await expect(text(page, "Not applied yet")).toBeVisible();
+
+  // Moving it off the wishlist dates it today.
+  await changeStatus(page, "applied");
+  await expect(testId(page, "timeline")).toContainText("Wishlist → Applied");
+  await expect(text(page, new RegExp(`^${formatDate(today)}$`))).toBeVisible();
 });
 
 test("users cannot see each other's applications", async ({ browser }) => {
