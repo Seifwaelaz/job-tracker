@@ -7,6 +7,10 @@ describe("toIsoDate", () => {
   it("formats the local calendar date with zero padding", () => {
     expect(toIsoDate(new Date(2026, 0, 5, 23, 59))).toBe("2026-01-05");
   });
+
+  it("formats the local calendar date with zero padding when given a two digit month", () => {
+    expect(toIsoDate(new Date(2026, 11, 25, 23, 59))).toBe("2026-12-25");
+  });
 });
 
 describe("resolveAppliedOn", () => {
