@@ -17,4 +17,8 @@ describe("format helpers", () => {
     expect(formatPercent(1 / 3)).toBe("33%");
     expect(formatPercent(null)).toBe("—");
   });
+
+  it("zero ratio is 0% not a dash", () => {
+    expect(formatPercent(0)).toBe("0%");
+  });
 });
