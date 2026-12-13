@@ -51,6 +51,27 @@ describe("applicationInputSchema", () => {
     if (!result.success) expect(fieldErrors(result.error)).toHaveProperty("salaryMax");
   });
 
+  it("rejects a decimal salary and a negative salary", () => {
+    const result1 = applicationInputSchema.safeParse({
+      company: "A",
+      role: "B",
+      salaryMin: "12.5",
+      salaryMax: "20",
+    });
+
+    const result2 = applicationInputSchema.safeParse({
+      company: "A",
+      role: "B",
+      salaryMin: "-5",
+      salaryMax: "25000",
+    });
+    expect(result1.success).toBe(false);
+    if (!result1.success) expect(fieldErrors(result1.error)).toHaveProperty("salaryMin");
+
+    expect(result2.success).toBe(false);
+    if (!result2.success) expect(fieldErrors(result2.error)).toHaveProperty("salaryMin");
+  });
+
   it("rejects an applied date on a wishlist job", () => {
     const wishlist = applicationInputSchema.safeParse({
       company: "A",
