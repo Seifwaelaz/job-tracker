@@ -150,4 +150,15 @@ describe("getStats", () => {
     expect(stats.byStatus).toMatchObject({ wishlist: 1, applied: 2, rejected: 1 });
     expect(stats.responseRate).toBeCloseTo(1 / 3);
   });
+
+  it("does not count a rejection without an interview as a response", async () => {
+    const user = await makeUser(db);
+    const rejected = await createApplication(db, user.id, input({ status: "applied" }));
+    await updateStatus(db, user.id, rejected.id, "rejected"); // no interview, so not a response
+
+    const stats = await getStats(db, user.id);
+    expect(stats.total).toBe(1);
+    expect(stats.byStatus).toMatchObject({ rejected: 1 });
+    expect(stats.responseRate).toBe(0);
+  });
 });
